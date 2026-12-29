@@ -25,7 +25,14 @@ services:
       - strapi_cache:/app/strapi/.cache
       - strapi_dist:/app/strapi/dist
       - strapi_build:/app/strapi/build
-    command: sh -c "yarn install && yarn setup && exec yarn dev"
+    command:
+      - sh
+      - -c
+      - |
+        if [ ! -x /app/node_modules/.bin/tsx ] || [ ! -x /app/strapi/node_modules/.bin/strapi ] || [ ! -x /app/next/node_modules/.bin/next ] || [ ! -f /app/strapi/.env ] || [ ! -f /app/next/.env ]; then
+          yarn install && yarn setup || exit 1
+        fi
+        exec yarn dev
 
 volumes:
   root_modules:

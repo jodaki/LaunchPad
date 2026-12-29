@@ -811,6 +811,53 @@ export interface ApiLogoLogo extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiMarketAssetMarketAsset extends Struct.CollectionTypeSchema {
+  collectionName: 'market_assets';
+  info: {
+    displayName: 'Market';
+    pluralName: 'market-assets';
+    singularName: 'market-asset';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    chart_data: Schema.Attribute.Text;
+    circulating_supply: Schema.Attribute.Decimal;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    current_price: Schema.Attribute.Decimal;
+    Description: Schema.Attribute.Blocks;
+    explorer: Schema.Attribute.String;
+    high_24h: Schema.Attribute.Decimal;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::market-asset.market-asset'
+    > &
+      Schema.Attribute.Private;
+    Logo: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    low_24h: Schema.Attribute.Decimal;
+    market_cap: Schema.Attribute.BigInteger;
+    max_supply: Schema.Attribute.Decimal;
+    name: Schema.Attribute.String;
+    price_change_24h: Schema.Attribute.Decimal;
+    publishedAt: Schema.Attribute.DateTime;
+    rank: Schema.Attribute.Integer;
+    slug: Schema.Attribute.UID<'name'>;
+    symbol: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    volume_24h: Schema.Attribute.BigInteger;
+    website: Schema.Attribute.String;
+  };
+}
+
 export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
@@ -1737,6 +1784,7 @@ declare module '@strapi/strapi' {
       'api::faq.faq': ApiFaqFaq;
       'api::global.global': ApiGlobalGlobal;
       'api::logo.logo': ApiLogoLogo;
+      'api::market-asset.market-asset': ApiMarketAssetMarketAsset;
       'api::page.page': ApiPagePage;
       'api::plan.plan': ApiPlanPlan;
       'api::product-page.product-page': ApiProductPageProductPage;

@@ -34,7 +34,7 @@ export async function generateMetadata({
   return metadata;
 }
 
-export default async function LocaleLayout({
+async function LocaleLayoutContent({
   children,
   params,
 }: PropsWithChildren<LocaleParamsProps>) {
@@ -61,5 +61,13 @@ export default async function LocaleLayout({
         </div>
       </CartProvider>
     </ViewTransitions>
+  );
+}
+
+export default function LocaleLayout(props: PropsWithChildren<LocaleParamsProps>) {
+  return (
+    <React.Suspense fallback={<div className="min-h-screen bg-charcoal p-8">Loading…</div>}>
+      <LocaleLayoutContent {...props} />
+    </React.Suspense>
   );
 }

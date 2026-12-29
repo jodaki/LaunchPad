@@ -1,0 +1,74 @@
+{
+  "kind": "collectionType",
+  "collectionName": "market_assets",
+  "info": {
+    "singularName": "market-asset",
+    "pluralName": "market-assets",
+    "displayName": "Market"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "symbol": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "Logo": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Description": {
+      "type": "blocks"
+    },
+    "current_price": {
+      "type": "decimal"
+    },
+    "price_change_24h": {
+      "type": "decimal"
+    },
+    "market_cap": {
+      "type": "biginteger"
+    },
+    "volume_24h": {
+      "type": "biginteger"
+    },
+    "high_24h": {
+      "type": "decimal"
+    },
+    "low_24h": {
+      "type": "decimal"
+    },
+    "circulating_supply": {
+      "type": "decimal"
+    },
+    "max_supply": {
+      "type": "decimal"
+    },
+    "rank": {
+      "type": "integer"
+    },
+    "website": {
+      "type": "string"
+    },
+    "explorer": {
+      "type": "string"
+    },
+    "chart_data": {
+      "type": "text"
+    }
+  }
+}

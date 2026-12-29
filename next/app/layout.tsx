@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning>
+      <body  suppressHydrationWarning>
         <Preview />
         <SlugProvider>
           <Suspense fallback={<RootLoading />}>{children}</Suspense>
