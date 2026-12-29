@@ -1,8 +1,9 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
+import { MarketCards } from '@/components/market/market-cards';
+import { CryptoTable } from '@/components/market/crypto-table';
 import type { Metadata } from 'next';
 import { fetchCollectionType } from '@/lib/strapi';
-import { formatMarketPrice, type MarketAsset } from '@/lib/market';
+import type { MarketAsset } from '@/lib/market';
 
 export const metadata: Metadata = { title: 'Market', description: 'Browse market assets.' };
 
@@ -15,6 +16,7 @@ async function MarketList({ params }: PageProps) {
   const assets = await fetchCollectionType<MarketAsset[]>('market-assets', {
     pagination: { page: 1, pageSize: 100 },
     sort: ['rank:asc', 'name:asc'],
+    populate: ['Logo'],
   });
 
   return (
@@ -23,15 +25,10 @@ async function MarketList({ params }: PageProps) {
       {assets.length === 0 ? (
         <p className="text-muted-foreground">No published market assets yet.</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {assets.filter((asset) => asset.slug).map((asset) => (
-            <Link key={asset.slug} href={'/' + locale + '/market/' + encodeURIComponent(asset.slug)}
-              className="rounded-xl border bg-card p-4 shadow-sm hover:bg-muted transition-colors">
-              <h2 className="font-semibold">{asset.name} <span className="text-sm text-muted-foreground">{asset.symbol}</span></h2>
-              <p className="mt-2">{formatMarketPrice(asset.current_price)}</p>
-            </Link>
-          ))}
-        </div>
+        <>
+          <MarketCards assets={assets} locale={locale} />
+          <CryptoTable assets={assets} locale={locale} />
+        </>
       )}
     </main>
   );
