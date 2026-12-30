@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "listings",
+  "info": {
+    "singularName": "listing",
+    "pluralName": "listings",
+    "displayName": "Listing"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "kay": {
+      "type": "string",
+      "unique": true
+    },
+    "externalId": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string"
+    },
+    "source_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::source-market.source-market",
+      "inversedBy": "listings"
+    },
+    "city_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::city-market.city-market",
+      "inversedBy": "listings"
+    },
+    "product_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-market.product-market",
+      "inversedBy": "listings"
+    },
+    "price_observations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::price-observation.price-observation",
+      "mappedBy": "listing"
+    },
+    "listings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::listing.listing",
+      "mappedBy": "listing"
+    },
+    "listing": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::listing.listing",
+      "inversedBy": "listings"
+    }
+  }
+}

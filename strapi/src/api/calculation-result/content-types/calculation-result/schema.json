@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "calculation_results",
+  "info": {
+    "singularName": "calculation-result",
+    "pluralName": "calculation-results",
+    "displayName": "CalculationResult"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "kay": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "calculation_run": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::calculation-run.calculation-run",
+      "inversedBy": "calculation_results"
+    },
+    "product_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-market.product-market",
+      "inversedBy": "calculation_results"
+    },
+    "city_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::city-market.city-market",
+      "inversedBy": "calculation_results"
+    },
+    "periodStart": {
+      "type": "datetime"
+    },
+    "inputs": {
+      "type": "json"
+    },
+    "value": {
+      "type": "float"
+    }
+  }
+}

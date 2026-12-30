@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sync_runs",
+  "info": {
+    "singularName": "sync-run",
+    "pluralName": "sync-runs",
+    "displayName": "SyncRun"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "source_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::source-market.source-market",
+      "inversedBy": "sync_runs"
+    },
+    "runstatus": {
+      "type": "enumeration",
+      "enum": [
+        "runing,",
+        "success,",
+        "filded"
+      ]
+    },
+    "startedAt": {
+      "type": "datetime"
+    },
+    "finishedAt": {
+      "type": "datetime"
+    },
+    "startedat": {
+      "type": "integer",
+      "default": 0
+    },
+    "fetched": {
+      "type": "integer",
+      "default": 0
+    },
+    "errorText": {
+      "type": "text"
+    },
+    "raw_listings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::raw-listing.raw-listing",
+      "mappedBy": "sync_run"
+    }
+  }
+}

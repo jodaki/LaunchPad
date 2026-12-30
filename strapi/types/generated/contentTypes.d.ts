@@ -632,6 +632,135 @@ export interface ApiBlogPageBlogPage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiCalculationResultCalculationResult
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'calculation_results';
+  info: {
+    displayName: 'CalculationResult';
+    pluralName: 'calculation-results';
+    singularName: 'calculation-result';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    calculation_run: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::calculation-run.calculation-run'
+    >;
+    city_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::city-market.city-market'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    inputs: Schema.Attribute.JSON;
+    kay: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::calculation-result.calculation-result'
+    > &
+      Schema.Attribute.Private;
+    periodStart: Schema.Attribute.DateTime;
+    product_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-market.product-market'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    value: Schema.Attribute.Float;
+  };
+}
+
+export interface ApiCalculationRunCalculationRun
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'calculation_runs';
+  info: {
+    displayName: 'CalculationRun';
+    pluralName: 'calculation-runs';
+    singularName: 'calculation-run';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    calculation_results: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::calculation-result.calculation-result'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    errorText: Schema.Attribute.Text;
+    expressionSnapshot: Schema.Attribute.Text;
+    finishedAt: Schema.Attribute.DateTime;
+    formData: Schema.Attribute.DateTime;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::calculation-run.calculation-run'
+    > &
+      Schema.Attribute.Private;
+    params: Schema.Attribute.JSON;
+    publishedAt: Schema.Attribute.DateTime;
+    runStatus: Schema.Attribute.Enumeration<['running', 'success', 'failed']>;
+    startedAt: Schema.Attribute.DateTime;
+    toData: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    versionNumber: Schema.Attribute.Integer;
+  };
+}
+
+export interface ApiCategoryMarketCategoryMarket
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'category_markets';
+  info: {
+    displayName: 'Category Market';
+    pluralName: 'category-markets';
+    singularName: 'category-market';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    category_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::category-market.category-market'
+    >;
+    category_markets: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::category-market.category-market'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::category-market.category-market'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String;
+    product_markets: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-market.product-market'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   collectionName: 'categories';
   info: {
@@ -666,6 +795,49 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
       }>;
     product: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
     publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCityMarketCityMarket extends Struct.CollectionTypeSchema {
+  collectionName: 'city_markets';
+  info: {
+    displayName: 'City Market';
+    pluralName: 'city-markets';
+    singularName: 'city-market';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    calculation_results: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::calculation-result.calculation-result'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    divarcode: Schema.Attribute.String;
+    listings: Schema.Attribute.Relation<'oneToMany', 'api::listing.listing'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::city-market.city-market'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    price_observations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::price-observation.price-observation'
+    >;
+    price_states: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::price-state.price-state'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -710,6 +882,44 @@ export interface ApiFaqFaq extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiFormulaFormula extends Struct.CollectionTypeSchema {
+  collectionName: 'formulas';
+  info: {
+    displayName: 'Formula';
+    pluralName: 'formulas';
+    singularName: 'formula';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    code: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    expression: Schema.Attribute.Text & Schema.Attribute.Required;
+    isActive: Schema.Attribute.Boolean;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::formula.formula'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    period: Schema.Attribute.Enumeration<['day', 'week', 'month', 'year']>;
+    product_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-market.product-market'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    variables: Schema.Attribute.JSON;
+    versionNumber: Schema.Attribute.Integer;
   };
 }
 
@@ -781,6 +991,54 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
           localized: true;
         };
       }>;
+  };
+}
+
+export interface ApiListingListing extends Struct.CollectionTypeSchema {
+  collectionName: 'listings';
+  info: {
+    displayName: 'Listing';
+    pluralName: 'listings';
+    singularName: 'listing';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    city_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::city-market.city-market'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    externalId: Schema.Attribute.String & Schema.Attribute.Required;
+    kay: Schema.Attribute.String & Schema.Attribute.Unique;
+    listing: Schema.Attribute.Relation<'manyToOne', 'api::listing.listing'>;
+    listings: Schema.Attribute.Relation<'oneToMany', 'api::listing.listing'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::listing.listing'
+    > &
+      Schema.Attribute.Private;
+    price_observations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::price-observation.price-observation'
+    >;
+    product_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-market.product-market'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    source_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::source-market.source-market'
+    >;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -993,6 +1251,152 @@ export interface ApiPlanPlan extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiPriceObservationPriceObservation
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'price_observations';
+  info: {
+    displayName: 'PriceObservation';
+    pluralName: 'price-observations';
+    singularName: 'price-observation';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    city_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::city-market.city-market'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    isOutlier: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    kay: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    listing: Schema.Attribute.Relation<'manyToOne', 'api::listing.listing'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::price-observation.price-observation'
+    > &
+      Schema.Attribute.Private;
+    obsData: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    product_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-market.product-market'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    source_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::source-market.source-market'
+    >;
+    unitPrice: Schema.Attribute.BigInteger & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPriceStatePriceState extends Struct.CollectionTypeSchema {
+  collectionName: 'price_states';
+  info: {
+    displayName: 'PriceState';
+    pluralName: 'price-states';
+    singularName: 'price-state';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    avagPrice: Schema.Attribute.BigInteger;
+    city_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::city-market.city-market'
+    >;
+    count: Schema.Attribute.Integer;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    kay: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::price-state.price-state'
+    > &
+      Schema.Attribute.Private;
+    maxPrice: Schema.Attribute.BigInteger;
+    minPrice: Schema.Attribute.BigInteger;
+    period: Schema.Attribute.Enumeration<['day', 'week', 'month', 'year']>;
+    periodstart: Schema.Attribute.DateTime;
+    product_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-market.product-market'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    source_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::source-market.source-market'
+    >;
+    sumPrice: Schema.Attribute.BigInteger;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiProductMarketProductMarket
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_markets';
+  info: {
+    displayName: 'Product Market';
+    pluralName: 'product-markets';
+    singularName: 'product-market';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    aliases: Schema.Attribute.JSON;
+    baseUnit: Schema.Attribute.Enumeration<['kg', 'piece']>;
+    calculation_results: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::calculation-result.calculation-result'
+    >;
+    category_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::category-market.category-market'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    formulas: Schema.Attribute.Relation<'oneToMany', 'api::formula.formula'>;
+    listings: Schema.Attribute.Relation<'oneToMany', 'api::listing.listing'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-market.product-market'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String;
+    price_observations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::price-observation.price-observation'
+    >;
+    price_states: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::price-state.price-state'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiProductPageProductPage extends Struct.SingleTypeSchema {
   collectionName: 'product_pages';
   info: {
@@ -1170,6 +1574,43 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiRawListingRawListing extends Struct.CollectionTypeSchema {
+  collectionName: 'raw_listings';
+  info: {
+    displayName: 'RawListing';
+    pluralName: 'raw-listings';
+    singularName: 'raw-listing';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    errorText: Schema.Attribute.Text;
+    kay: Schema.Attribute.String & Schema.Attribute.Unique;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::raw-listing.raw-listing'
+    > &
+      Schema.Attribute.Private;
+    payload: Schema.Attribute.JSON;
+    processStatus: Schema.Attribute.Enumeration<['new', 'down', 'erorre']> &
+      Schema.Attribute.DefaultTo<'new'>;
+    publishedAt: Schema.Attribute.DateTime;
+    source_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::source-market.source-market'
+    >;
+    sync_run: Schema.Attribute.Relation<'manyToOne', 'api::sync-run.sync-run'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiRedirectionRedirection extends Struct.CollectionTypeSchema {
   collectionName: 'redirections';
   info: {
@@ -1193,6 +1634,92 @@ export interface ApiRedirectionRedirection extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     source: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSourceMarketSourceMarket
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'source_markets';
+  info: {
+    displayName: 'Source Market';
+    pluralName: 'source-markets';
+    singularName: 'source-market';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    code: Schema.Attribute.String & Schema.Attribute.Unique;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    isActive: Schema.Attribute.Boolean;
+    listings: Schema.Attribute.Relation<'oneToMany', 'api::listing.listing'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::source-market.source-market'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String;
+    price_observations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::price-observation.price-observation'
+    >;
+    price_states: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::price-state.price-state'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    raw_listings: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::raw-listing.raw-listing'
+    >;
+    sync_runs: Schema.Attribute.Relation<'oneToMany', 'api::sync-run.sync-run'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSyncRunSyncRun extends Struct.CollectionTypeSchema {
+  collectionName: 'sync_runs';
+  info: {
+    displayName: 'SyncRun';
+    pluralName: 'sync-runs';
+    singularName: 'sync-run';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    errorText: Schema.Attribute.Text;
+    fetched: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    finishedAt: Schema.Attribute.DateTime;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::sync-run.sync-run'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    raw_listings: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::raw-listing.raw-listing'
+    >;
+    runstatus: Schema.Attribute.Enumeration<['runing,', 'success,', 'filded']>;
+    source_market: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::source-market.source-market'
+    >;
+    startedat: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    startedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1780,16 +2307,28 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::article.article': ApiArticleArticle;
       'api::blog-page.blog-page': ApiBlogPageBlogPage;
+      'api::calculation-result.calculation-result': ApiCalculationResultCalculationResult;
+      'api::calculation-run.calculation-run': ApiCalculationRunCalculationRun;
+      'api::category-market.category-market': ApiCategoryMarketCategoryMarket;
       'api::category.category': ApiCategoryCategory;
+      'api::city-market.city-market': ApiCityMarketCityMarket;
       'api::faq.faq': ApiFaqFaq;
+      'api::formula.formula': ApiFormulaFormula;
       'api::global.global': ApiGlobalGlobal;
+      'api::listing.listing': ApiListingListing;
       'api::logo.logo': ApiLogoLogo;
       'api::market-asset.market-asset': ApiMarketAssetMarketAsset;
       'api::page.page': ApiPagePage;
       'api::plan.plan': ApiPlanPlan;
+      'api::price-observation.price-observation': ApiPriceObservationPriceObservation;
+      'api::price-state.price-state': ApiPriceStatePriceState;
+      'api::product-market.product-market': ApiProductMarketProductMarket;
       'api::product-page.product-page': ApiProductPageProductPage;
       'api::product.product': ApiProductProduct;
+      'api::raw-listing.raw-listing': ApiRawListingRawListing;
       'api::redirection.redirection': ApiRedirectionRedirection;
+      'api::source-market.source-market': ApiSourceMarketSourceMarket;
+      'api::sync-run.sync-run': ApiSyncRunSyncRun;
       'api::testimonial.testimonial': ApiTestimonialTestimonial;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

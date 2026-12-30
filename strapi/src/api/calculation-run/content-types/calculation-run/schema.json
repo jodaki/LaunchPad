@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "calculation_runs",
+  "info": {
+    "singularName": "calculation-run",
+    "pluralName": "calculation-runs",
+    "displayName": "CalculationRun"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "versionNumber": {
+      "type": "integer"
+    },
+    "expressionSnapshot": {
+      "type": "text"
+    },
+    "params": {
+      "type": "json"
+    },
+    "formData": {
+      "type": "datetime"
+    },
+    "toData": {
+      "type": "datetime"
+    },
+    "runStatus": {
+      "type": "enumeration",
+      "enum": [
+        "running",
+        "success",
+        "failed"
+      ]
+    },
+    "startedAt": {
+      "type": "datetime"
+    },
+    "finishedAt": {
+      "type": "datetime"
+    },
+    "errorText": {
+      "type": "text"
+    },
+    "calculation_results": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::calculation-result.calculation-result",
+      "mappedBy": "calculation_run"
+    }
+  }
+}

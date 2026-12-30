@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_markets",
+  "info": {
+    "singularName": "product-market",
+    "pluralName": "product-markets",
+    "displayName": "Product Market"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "aliases": {
+      "type": "json"
+    },
+    "baseUnit": {
+      "type": "enumeration",
+      "enum": [
+        "kg",
+        "piece"
+      ]
+    },
+    "category_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category-market.category-market",
+      "inversedBy": "product_markets"
+    },
+    "listings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::listing.listing",
+      "mappedBy": "product_market"
+    },
+    "price_observations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::price-observation.price-observation",
+      "mappedBy": "product_market"
+    },
+    "price_states": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::price-state.price-state",
+      "mappedBy": "product_market"
+    },
+    "calculation_results": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::calculation-result.calculation-result",
+      "mappedBy": "product_market"
+    },
+    "formulas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::formula.formula",
+      "mappedBy": "product_market"
+    }
+  }
+}

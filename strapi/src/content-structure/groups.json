@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "sections": {
+    "collectionTypes": {
+      "groups": [
+        {
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::category-market.category-market"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::city-market.city-market"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::source-market.source-market"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::product-market.product-market"
+            }
+          ],
+          "parent": null,
+          "name": "Market Settings",
+          "id": "grp_851574e45af9493bb8333b7a"
+        },
+        {
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::sync-run.sync-run"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::raw-listing.raw-listing"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::listing.listing"
+            }
+          ],
+          "parent": null,
+          "name": "ingestion",
+          "id": "grp_36feb644c13a46d48ef8cf9b"
+        },
+        {
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::price-observation.price-observation"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::price-state.price-state"
+            }
+          ],
+          "parent": null,
+          "name": "Market Pricing",
+          "id": "grp_2fad4aa1ebe24a508dfecc8e"
+        },
+        {
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::formula.formula"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::calculation-run.calculation-run"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::calculation-result.calculation-result"
+            }
+          ],
+          "parent": null,
+          "name": "Calculation",
+          "id": "grp_8b39b0d25f1b4d22a05b4e5d"
+        }
+      ]
+    },
+    "singleTypes": {
+      "groups": []
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "raw_listings",
+  "info": {
+    "singularName": "raw-listing",
+    "pluralName": "raw-listings",
+    "displayName": "RawListing"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "kay": {
+      "type": "string",
+      "unique": true
+    },
+    "payload": {
+      "type": "json"
+    },
+    "processStatus": {
+      "type": "enumeration",
+      "default": "new",
+      "enum": [
+        "new",
+        "down",
+        "erorre"
+      ]
+    },
+    "errorText": {
+      "type": "text"
+    },
+    "source_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::source-market.source-market",
+      "inversedBy": "raw_listings"
+    },
+    "sync_run": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::sync-run.sync-run",
+      "inversedBy": "raw_listings"
+    }
+  }
+}

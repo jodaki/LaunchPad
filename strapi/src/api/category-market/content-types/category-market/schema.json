@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "category_markets",
+  "info": {
+    "singularName": "category-market",
+    "pluralName": "category-markets",
+    "displayName": "Category Market"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "category_markets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::category-market.category-market",
+      "mappedBy": "category_market"
+    },
+    "category_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category-market.category-market",
+      "inversedBy": "category_markets"
+    },
+    "product_markets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-market.product-market",
+      "mappedBy": "category_market"
+    }
+  }
+}

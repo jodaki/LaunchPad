@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "formulas",
+  "info": {
+    "singularName": "formula",
+    "pluralName": "formulas",
+    "displayName": "Formula"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "code": {
+      "type": "string",
+      "required": true
+    },
+    "expression": {
+      "type": "text",
+      "required": true
+    },
+    "variables": {
+      "type": "json"
+    },
+    "period": {
+      "type": "enumeration",
+      "enum": [
+        "day",
+        "week",
+        "month",
+        "year"
+      ]
+    },
+    "versionNumber": {
+      "type": "integer"
+    },
+    "isActive": {
+      "type": "boolean"
+    },
+    "product_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-market.product-market",
+      "inversedBy": "formulas"
+    }
+  }
+}

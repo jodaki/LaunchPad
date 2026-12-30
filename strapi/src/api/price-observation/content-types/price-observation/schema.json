@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "price_observations",
+  "info": {
+    "singularName": "price-observation",
+    "pluralName": "price-observations",
+    "displayName": "PriceObservation"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "kay": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "obsData": {
+      "type": "datetime",
+      "required": true
+    },
+    "unitPrice": {
+      "type": "biginteger",
+      "required": true
+    },
+    "isOutlier": {
+      "type": "boolean",
+      "default": false
+    },
+    "listing": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::listing.listing",
+      "inversedBy": "price_observations"
+    },
+    "product_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-market.product-market",
+      "inversedBy": "price_observations"
+    },
+    "city_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::city-market.city-market",
+      "inversedBy": "price_observations"
+    },
+    "source_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::source-market.source-market",
+      "inversedBy": "price_observations"
+    }
+  }
+}

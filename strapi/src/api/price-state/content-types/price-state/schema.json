@@ -1,0 +1,65 @@
+{
+  "kind": "collectionType",
+  "collectionName": "price_states",
+  "info": {
+    "singularName": "price-state",
+    "pluralName": "price-states",
+    "displayName": "PriceState"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "kay": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "period": {
+      "type": "enumeration",
+      "enum": [
+        "day",
+        "week",
+        "month",
+        "year"
+      ]
+    },
+    "periodstart": {
+      "type": "datetime"
+    },
+    "sumPrice": {
+      "type": "biginteger"
+    },
+    "avagPrice": {
+      "type": "biginteger"
+    },
+    "minPrice": {
+      "type": "biginteger"
+    },
+    "maxPrice": {
+      "type": "biginteger"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "product_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-market.product-market",
+      "inversedBy": "price_states"
+    },
+    "city_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::city-market.city-market",
+      "inversedBy": "price_states"
+    },
+    "source_market": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::source-market.source-market",
+      "inversedBy": "price_states"
+    }
+  }
+}

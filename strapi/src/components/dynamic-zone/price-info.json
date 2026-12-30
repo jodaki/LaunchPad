@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_dynamic_zone_price_infos",
+  "info": {
+    "displayName": "price-info"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

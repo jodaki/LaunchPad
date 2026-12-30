@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "city_markets",
+  "info": {
+    "singularName": "city-market",
+    "pluralName": "city-markets",
+    "displayName": "City Market"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "divarcode": {
+      "type": "string"
+    },
+    "listings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::listing.listing",
+      "mappedBy": "city_market"
+    },
+    "price_observations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::price-observation.price-observation",
+      "mappedBy": "city_market"
+    },
+    "price_states": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::price-state.price-state",
+      "mappedBy": "city_market"
+    },
+    "calculation_results": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::calculation-result.calculation-result",
+      "mappedBy": "city_market"
+    }
+  }
+}
