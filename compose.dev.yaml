@@ -4,10 +4,15 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     init: true
+    cpus: 1.0
+    mem_limit: 2600m
+    memswap_limit: 3g
     ports:
       - "127.0.0.1:1337:1337"
       - "127.0.0.1:3000:3000"
     environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
       NODE_ENV: development
       HOST: 0.0.0.0
       CHOKIDAR_USEPOLLING: "true"
@@ -34,7 +39,14 @@ services:
         fi
         exec yarn dev
 
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+
 volumes:
+  redis_data:
   root_modules:
   strapi_modules:
   next_modules:

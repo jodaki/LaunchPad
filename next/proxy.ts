@@ -12,7 +12,14 @@ function getLocale(request: NextRequest): string | undefined {
   const locales: Readonly<string[]> = i18n.locales;
   const languages = new Negotiator({ headers: negotiatorHeaders }).languages();
 
-  const locale = matchLocale(languages, locales, i18n.defaultLocale);
+  const validLanguages = languages.flatMap((language) => {
+    try {
+      return Intl.getCanonicalLocales(language);
+    } catch {
+      return [];
+    }
+  });
+  const locale = matchLocale(validLanguages, locales, i18n.defaultLocale);
   return locale;
 }
 

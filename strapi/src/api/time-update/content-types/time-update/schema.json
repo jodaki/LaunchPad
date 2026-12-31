@@ -1,0 +1,13 @@
+{
+  "kind": "collectionType",
+  "collectionName": "time_updates",
+  "info": {
+    "singularName": "time-update",
+    "pluralName": "time-updates",
+    "displayName": "TimeUpdate"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "intervalhours": { "type": "integer", "required": true, "default": 1, "min": 1, "max": 8760 }
+  }
+}

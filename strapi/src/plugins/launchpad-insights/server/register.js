@@ -6,6 +6,11 @@ const { registerMcpTools } = require('./mcp');
 // recommend the register() phase:
 // https://docs.strapi.io/cms/plugins-development/extend-mcp-server
 const register = ({ strapi }) => {
+  strapi.customFields.register({
+    name: 'formula-expression',
+    plugin: 'launchpad-insights',
+    type: 'text',
+  });
   registerMcpTools(strapi);
 };
 

@@ -20,7 +20,7 @@
       "required": true
     },
     "expression": {
-      "type": "text",
+      "type": "customField", "customField": "plugin::launchpad-insights.formula-expression",
       "required": true
     },
     "variables": {

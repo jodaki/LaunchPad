@@ -6,6 +6,16 @@ const PLUGIN_ID = 'launchpad-insights';
 
 export default {
   register(app) {
+    app.customFields.register({
+      name: 'formula-expression',
+      pluginId: PLUGIN_ID,
+      type: 'text',
+      intlLabel: { id: 'launchpad-insights.formula.label', defaultMessage: 'Formula builder' },
+      intlDescription: { id: 'launchpad-insights.formula.description', defaultMessage: 'Build arithmetic expressions' },
+      components: {
+        Input: () => import('./components/FormulaBuilder'),
+      },
+    });
     app.addMenuLink({
       to: `plugins/${PLUGIN_ID}`,
       icon: ChartPie,
